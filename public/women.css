@@ -1,0 +1,193 @@
+/* Women's Interface Theme */
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #212121;
+    color: white;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s ease;
+}
+
+/* Smooth Page Transitions */
+body {
+    opacity: 0;
+    animation: pageLoad 0.4s ease-out forwards;
+}
+
+@keyframes pageLoad {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0);
+    }
+}
+
+/* Back Button Container */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.back-btn {
+    background-color: #AF0171;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.back-btn:hover {
+    background-color: #E80F88;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Activities List Styling */
+.activities-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    perspective: 1000px;
+}
+
+.activity {
+    background-color: rgba(121, 2, 82, 0.9);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.activity:hover {
+    transform: rotateX(5deg) translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    background-color: rgba(121, 2, 82, 1);
+}
+
+.activity h2 {
+    padding: 20px;
+    margin: 0;
+    background-color: rgba(76, 0, 51, 0.9);
+    color: white;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 700;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.activity h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 4px;
+    background-color: #E80F88;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.activity:hover h2::after {
+    width: 100px;
+}
+
+.activity img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    filter: brightness(0.9);
+}
+
+.activity:hover img {
+    transform: scale(1.1);
+    filter: brightness(1);
+}
+
+.activity > div {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 250px; /* Constant height for text box */
+    overflow: hidden;
+}
+
+.activity p {
+    margin: 0 0 15px 0;
+    flex-grow: 1;
+    font-size: 0.95em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activity .links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.activity a {
+    color: #E80F88;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-right: 10px;
+    font-weight: 500;
+    align-self: flex-start;
+}
+
+.activity a:hover {
+    color: white;
+    background-color: rgba(232, 15, 136, 0.8);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+    .activities-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    .back-btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

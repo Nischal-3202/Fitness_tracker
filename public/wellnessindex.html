@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <!-- ✅ Return to Dashboard Button -->
+  <button onclick="goHome()" style="
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #2ecc71;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  z-index: 1000;">
+  Return to Dashboard
+</button>
+    <header>
+        <div class="container">
+            <h1>Wellness Hub</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="sections-grid">
+            <section class="section" id="wellness">
+                <h2>General Wellness</h2>
+                <div class="section-content">
+                    <p>Explore holistic strategies to maintain overall health, focusing on mental well-being, stress management, and daily exercise routines.</p>
+                    <a href="articles/general-wellness.html" class="read-more-btn">Explore Wellness</a>
+                </div>
+            </section>
+
+            <section class="section" id="food">
+                <h2>Healthy Food Habits</h2>
+                <div class="section-content">
+                    <p>Discover balanced nutrition, nutrient-rich foods, and strategic meal planning to optimize your health and energy levels.</p>
+                    <a href="articles/healthy-food.html" class="read-more-btn">Nutrition Guide</a>
+                </div>
+            </section>
+
+            <section class="section" id="sleep">
+                <h2>Sleep Optimization</h2>
+                <div class="section-content">
+                    <p>Learn advanced techniques for improving sleep quality, understanding sleep cycles, and creating restorative rest patterns.</p>
+                    <a href="articles/sleep-health.html" class="read-more-btn">Sleep Strategies</a>
+                </div>
+            </section>
+
+            <section class="section" id="doctors">
+                <h2>Healthcare Insights</h2>
+                <div class="section-content">
+                    <p>Connect with expert health advice, understand comprehensive medical check-ups, and find specialized healthcare resources.</p>
+                    <a href="articles/healthcare-professionals.html" class="read-more-btn">Medical Resources</a>
+                </div>
+            </section>
+
+            <section class="section" id="lifestyle">
+                <h2>Lifestyle Transformation</h2>
+                <div class="section-content">
+                    <p>Explore powerful lifestyle modifications that can lead to significant health improvements and long-term wellness.</p>
+                    <a href="articles/lifestyle-changes.html" class="read-more-btn">Transform Now</a>
+                </div>
+            </section>
+
+            <section class="section" id="hygiene">
+                <h2>Personal Care</h2>
+                <div class="section-content">
+                    <p>Master essential hygiene practices and self-care techniques to prevent infections and promote overall health.</p>
+                    <a href="articles/personal-hygiene.html" class="read-more-btn">Care Techniques</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="bottom-toolbar">
+        <button onclick="location.href='activity_selection.html'" class="toolbar-btn">Activities</button>
+        <button onclick="location.href='chatbot.html'"  class="toolbar-btn">Wellness Chat</button>
+    </div>
+
+    <footer>
+        <p>© 2025 Wellness Hub. Empowering Health, Inspiring Lives.</p>
+    </footer>
+    <script>
+        function goHome() {
+          window.location.href = "/dashboard"; // Change this if your dashboard URL is different!
+        }
+      </script>
+    <script src="script.js"></script>
+</body>
+</html>

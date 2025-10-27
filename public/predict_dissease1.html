@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Symptom Checker</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+    <div class="container">
+        <button onclick="goHome()" style="
+      position: fixed; 
+      top: 20px; 
+      left: 20px; 
+      padding: 10px 20px; 
+      background-color: #5a625d; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      z-index: 999;">
+      Return to Dashboard
+    </button>
+        <h1> Symptom Checker</h1>
+        <textarea id="symptomsInput" placeholder="Describe your symptoms in detail. Example: I've had a fever and headache for 3 days, along with muscle pain..."></textarea>
+        
+        <div class="demographic-fields">
+            <div class="input-group">
+                <label for="ageInput">Age:</label>
+                <input type="number" id="ageInput" placeholder="Optional" min="1" max="120">
+            </div>
+            <div class="input-group">
+                <label for="genderInput">Gender:</label>
+                <select id="genderInput">
+                    <option value="">Optional</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+            </div>
+        </div>
+        
+        <button id="checkButton">Analyze Symptoms</button>
+        <div id="resultContainer"></div>
+        <div class="disclaimer">
+            ⚠️ This tool is for informational purposes only. Always consult a healthcare professional.
+        </div>
+    </div>
+    <script>
+        function goHome() {
+          window.location.href = "/dashboard"; // make sure "/dashboard" works in your routing
+        }
+      </script>
+    <script src="script1.js"></script>
+</body>
+</html>

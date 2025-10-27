@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mental Health Check-In</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #121212;
+      color: #E0E0E0;
+      margin: 0;
+      padding: 2rem;
+    }
+    .mental-container {
+      max-width: 700px;
+      margin: auto;
+      background: #1E1E1E;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .question-box {
+      margin-bottom: 1.5rem;
+    }
+    .input-section {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background-color: #333;
+      color: #fff;
+    }
+    .input-section button {
+      flex-shrink: 0;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .input-section button:last-child {
+      background-color: #e74c3c;
+    }
+    @media (max-width: 600px) {
+      .input-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .input-section input,
+      .input-section button {
+        width: 100%;
+      }
+    }
+  </style>
+  <script>
+    window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.lang = 'en-US';
+
+    recognition.onresult = function (e) {
+      const transcript = e.results[0][0].transcript;
+      document.getElementById('userInput').value = transcript;
+      handleInput();
+    };
+
+    function startVoiceRecognition() {
+      recognition.start();
+    }
+
+    function stopVoiceRecognition() {
+      recognition.stop();
+      const goodbye = new SpeechSynthesisUtterance("Voice session ended. Here's a summary of your mental health check-in.");
+      generateMentalInsights();
+      goodbye.lang = 'en-US';
+      speechSynthesis.speak(goodbye);
+    }
+  </script>
+</head>
+<body>
+  <button onclick="window.location.href='/dashboard'" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 1000;
+  ">← Return to Dashboard</button>
+  <div class="mental-container">
+    <h2>Mental Health Support</h2>
+    <div id="chatbox" class="question-box">
+      <p><strong>Bot:</strong> How have you been feeling lately?</p>
+    </div>
+    <div class="input-section">
+      <input type="text" id="userInput" placeholder="Type your answer..." />
+      <button onclick="handleInput()">Send</button>
+      <button onclick="startVoiceRecognition()">🎤</button>
+      <button onclick="stopVoiceRecognition()">⏹ End Session</button>
+    </div>
+  </div>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+    const input = document.getElementById('userInput');
+
+    const followUps = {
+      stress: "Would you like to share what's been causing this stress?",
+      anxious: "When do you feel most anxious during the day?",
+      tired: "Have you been sleeping well or feeling mentally drained?",
+      sad: "It's okay to feel sad. Do you know what triggered this feeling?",
+      overwhelmed: "What are the things that feel overwhelming right now?",
+      lonely: "Would you like to talk about what makes you feel lonely?",
+      burnout: "Have you had time to rest recently?",
+      panic: "Have you experienced any panic attacks lately?",
+      motivation: "What has been affecting your motivation recently?",
+      fear: "What do you think might help you feel less afraid?"
+    };
+
+    const keywordGroups = {
+      stress: ["stress", "tense", "pressure", "strain", "tight", "stressed", "frustrated", "uptight", "overworked", "worried", "exhausted", "drained", "nervous", "high-strung", "frazzled", "jittery", "restless", "burnt out", "agitated", "on edge"],
+      anxious: ["anxious", "nervous", "worried", "uneasy", "apprehensive", "restless", "panicky", "fretful", "edgy", "fearful", "concerned", "tense", "hesitant", "alarmed", "jumpy", "uncertain", "doubtful", "shaky", "distraught", "skittish"],
+      tired: ["tired", "fatigued", "exhausted", "weary", "drained", "burned out", "drowsy", "sleepy", "lethargic", "worn out", "sluggish", "overworked", "spent", "listless", "faint", "low energy", "run-down", "sleep-deprived", "dozy", "groggy"],
+      sad: ["sad", "unhappy", "down", "blue", "depressed", "gloomy", "heartbroken", "mournful", "melancholy", "tearful", "discouraged", "low", "sorrowful", "troubled", "crushed", "grief", "upset", "pained", "despair", "hopeless"],
+      overwhelmed: ["overwhelmed", "swamped", "burdened", "snowed under", "overloaded", "pressured", "frazzled", "stressed out", "bogged down", "busy", "tense", "rushed", "flustered", "dazed", "jammed", "crushed", "weighed down", "chaotic", "distressed", "harried"],
+      lonely: ["lonely", "isolated", "alone", "abandoned", "neglected", "unseen", "ignored", "apart", "friendless", "withdrawn", "alienated", "secluded", "outcast", "forsaken", "unsupported", "neglected", "homesick", "solitary", "detached", "introverted"],
+      burnout: ["burnout", "exhausted", "fatigued", "worn out", "overworked", "demotivated", "unproductive", "disengaged", "mentally tired", "emotional drain", "low morale", "apathetic", "dissatisfied", "drained", "stress", "numb", "bored", "exasperated", "disheartened", "cynical"],
+      panic: ["panic", "fear", "terror", "alarm", "dread", "nervous", "anxiety", "distress", "overwhelm", "attack", "shock", "hysteria", "fright", "worry", "uneasy", "urgent", "freaked out", "startled", "rattled", "trembling"],
+      motivation: ["motivation", "inspired", "drive", "ambition", "energy", "willpower", "urge", "goal", "push", "purpose", "focus", "momentum", "initiative", "determination", "encouraged", "intent", "aim", "spark", "commitment", "strive"],
+      fear: ["fear", "afraid", "scared", "terrified", "worried", "anxious", "panicked", "nervous", "dread", "paranoid", "insecure", "shaky", "alarmed", "hesitant", "uncertain", "spooked", "timid", "cautious", "uneasy", "concerned"]
+    };
+
+    function handleInput() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      const userReply = document.createElement("p");
+      userReply.innerHTML = `<strong>You:</strong> ${text}`;
+      chatbox.appendChild(userReply);
+
+      const lowerText = text.toLowerCase();
+      let matched = false;
+
+      for (let emotion in keywordGroups) {
+        for (let synonym of keywordGroups[emotion]) {
+          if (lowerText.includes(synonym)) {
+            const botReply = document.createElement("p");
+            botReply.innerHTML = `<strong>Bot:</strong> ${followUps[emotion]}`;
+            chatbox.appendChild(botReply);
+
+            const utterance = new SpeechSynthesisUtterance(followUps[emotion]);
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+
+            matched = true;
+            break;
+          }
+        }
+        if (matched) break;
+      }
+
+      if (!matched) {
+        const fallback = document.createElement("p");
+        fallback.innerHTML = `<strong>Bot:</strong> Thank you for sharing. Can you tell me more about how you're feeling?`;
+        chatbox.appendChild(fallback);
+        
+        const fallbackUtterance = new SpeechSynthesisUtterance("Thank you for sharing. Can you tell me more about how you're feeling?");
+        fallbackUtterance.lang = 'en-US';
+        speechSynthesis.speak(fallbackUtterance);
+      }
+
+      input.value = '';
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      recognition.stop();
+      setTimeout(() => recognition.start(), 500);
+    }
+
+    function generateMentalInsights() {
+      const chatContent = chatbox.innerText.toLowerCase();
+      const insights = [];
+
+      const emotionKeywords = {
+        stress: "High stress levels detected. Consider relaxation techniques or mindfulness exercises.",
+        anxious: "Signs of anxiety noted. Deep breathing or grounding methods might help.",
+        tired: "Possible mental fatigue. Ensure you’re getting enough rest and recovery time.",
+        sad: "Sadness detected. Talking to a counselor or loved one might be beneficial.",
+        overwhelmed: "Feeling overwhelmed. Try breaking tasks into smaller steps.",
+        lonely: "Feelings of loneliness detected. Social support can be helpful.",
+        burnout: "Burnout symptoms noted. Taking breaks and setting boundaries may help.",
+        panic: "Panic-related signs detected. Try slow breathing or seek support if needed.",
+        motivation: "Low motivation observed. Re-evaluate your goals and practice self-kindness.",
+        fear: "Fear indicators found. Identifying specific fears can help reduce them."
+      };
+
+      for (let keyword in emotionKeywords) {
+        if (chatContent.includes(keyword)) {
+          insights.push(emotionKeywords[keyword]);
+        }
+      }
+
+      const insightsContainer = document.createElement("div");
+      insightsContainer.style.background = "#2a2a2a";
+      insightsContainer.style.padding = "1rem";
+      insightsContainer.style.marginTop = "2rem";
+      insightsContainer.style.borderRadius = "10px";
+
+      insightsContainer.innerHTML = `<h3>🧠 Session Insights:</h3>`;
+
+      if (insights.length > 0) {
+        insights.forEach(insight => {
+          const p = document.createElement("p");
+          p.innerText = "• " + insight;
+          insightsContainer.appendChild(p);
+        });
+      } else {
+        insightsContainer.innerHTML += "<p>No specific concerns detected. Great job opening up!</p>";
+      }
+
+      chatbox.appendChild(insightsContainer);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

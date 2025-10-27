@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Activity Type</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+    function redirectToExercise(activityType) {
+      const userData = JSON.parse(localStorage.getItem("userData") || "{}");
+      const gender = userData.sex?.toLowerCase(); // e.g., 'male' or 'female'
+  
+      if (!gender) {
+        alert("Gender not found. Please complete signup.");
+        return;
+      }
+  
+      const page = `${gender}_${activityType}.html`; // example: male_active.html
+      window.location.href = page;
+    }
+  </script>
+<body>
+
+<header>
+    <button class="back-btn" onclick="window.location.href='wellnessindex.html'">Back</button>
+    <h1>Choose Your Activity Type</h1>
+</header>
+
+<div class="container lifestyle-selection">
+    <h2>What type of lifestyle do you enagage in?</h2>
+    <p>Select your preference below to find exercises that match your lifestyle</p>
+    
+    <div class="lifestyle-buttons">
+        <button class="lifestyle-btn active-btn" onclick="redirectToExercise('active')">Active</button>
+        <button class="lifestyle-btn passive-btn" onclick="redirectToExercise('passive')">Passive</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Health & Wellness Hub. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

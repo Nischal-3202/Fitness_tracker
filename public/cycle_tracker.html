@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cycle Tracker</title>
+  <link rel="stylesheet" href="cycletracker.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- ✅ Return to Dashboard Button -->
+    <button onclick="goHome()" style="
+      position: fixed; 
+      top: 20px; 
+      left: 20px; 
+      padding: 10px 20px; 
+      background-color: #2ecc71; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      z-index: 999;">
+      Return to Dashboard
+    </button>
+
+    <header>
+      <h1>Menstrual Cycle Tracker</h1>
+    </header>
+
+    <!-- Your existing content below -->
+    <div class="app-container">
+      <!-- main content -->
+      <div class="main-content">
+        <!-- calendar and day log -->
+        <div class="calendar-section">
+          <!-- Month navigation -->
+          <div class="month-navigation">
+            <button id="prev-month">&lt;</button>
+            <h2 id="current-month">March 2025</h2>
+            <button id="next-month">&gt;</button>
+          </div>
+
+          <div class="weekdays">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+
+          <div id="calendar-days" class="calendar-days"></div>
+
+          <!-- Day log display -->
+          <div class="day-log-display" id="day-log-display">
+            <h3 id="log-date">No day selected</h3>
+            <div id="log-content" class="log-content">
+              <p>Click on a day to view logs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- data input section -->
+        <div class="data-section">
+          <!-- Selected date -->
+          <div class="selected-date-info">
+            <h3 id="selected-date">March 23, 2025</h3>
+            <div class="cycle-status" id="cycle-status">No data</div>
+          </div>
+
+          <!-- Period log buttons -->
+          <div class="log-period">
+            <h3>Log Period</h3>
+            <div class="log-options">
+              <button class="log-btn" id="start-period-btn">Start Period</button>
+              <button class="log-btn" id="end-period-btn">End Period</button>
+              <button class="log-btn" id="remove-period-btn">Remove Log</button>
+            </div>
+          </div>
+
+          <!-- Symptoms log -->
+          <div class="symptoms-section">
+            <h3>Log Symptoms</h3>
+            <div class="symptoms-grid">
+              <div class="symptom"><input type="checkbox" id="cramps"><label for="cramps">Cramps</label></div>
+              <div class="symptom"><input type="checkbox" id="headache"><label for="headache">Headache</label></div>
+              <div class="symptom"><input type="checkbox" id="bloating"><label for="bloating">Bloating</label></div>
+              <div class="symptom"><input type="checkbox" id="fatigue"><label for="fatigue">Fatigue</label></div>
+              <div class="symptom"><input type="checkbox" id="mood-swings"><label for="mood-swings">Mood Swings</label></div>
+              <div class="symptom"><input type="checkbox" id="back-pain"><label for="back-pain">Back Pain</label></div>
+              <div class="symptom"><input type="checkbox" id="acne"><label for="acne">Acne</label></div>
+            </div>
+            <button id="save-symptoms-btn">Save Symptoms</button>
+          </div>
+
+          <!-- Flow intensity -->
+          <div class="flow-section">
+            <h3>Flow Intensity</h3>
+            <div class="flow-options">
+              <button class="flow-btn light" data-flow="light">Light</button>
+              <button class="flow-btn medium" data-flow="medium">Medium</button>
+              <button class="flow-btn heavy" data-flow="heavy">Heavy</button>
+            </div>
+          </div>
+
+          <!-- Notes section -->
+          <div class="notes-section">
+            <h3>Notes</h3>
+            <textarea id="notes-input" placeholder="Add notes for this day..."></textarea>
+            <button id="save-notes-btn">Save Notes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats and reset -->
+      <div class="stats-section">
+        <h3>Cycle Statistics</h3>
+        <div class="stats-content">
+          <div class="stat-item"><span class="stat-label">Avg Cycle Length:</span><span class="stat-value" id="avg-cycle-length">--</span></div>
+          <div class="stat-item"><span class="stat-label">Avg Period Length:</span><span class="stat-value" id="avg-period-length">--</span></div>
+          <div class="stat-item"><span class="stat-label">Next Period (Predicted):</span><span class="stat-value" id="next-period">--</span></div>
+        </div>
+
+        <div class="reset-section">
+          <button id="reset-data-btn">Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Return to Dashboard Function -->
+  <script>
+    function goHome() {
+      window.location.href = "/dashboard"; // make sure "/dashboard" works in your routing
+    }
+  </script>
+
+  <script src="cycletracker.js"></script>
+</body>
+</html>

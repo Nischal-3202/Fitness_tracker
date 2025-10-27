@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Locator</title>
+  <!-- Mapbox CSS -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div style="text-align: left; margin-bottom: 15px;">
+    <button onclick="goHome()" class="dashboard-btn">
+      ← Return to Dashboard
+    </button>
+  </div>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-hospital"></i> Hospital Finder</h1>
+      <p class="instructions">Enter a location, use your current location, or click directly on the map to find nearby hospitals</p>
+    </header>
+    
+    <form id="location-form">
+      <div class="input-group">
+        <i class="fas fa-search icon"></i>
+        <input type="text" id="location-input" placeholder="Enter location or coordinates" required>
+      </div>
+      <button type="submit"><i class="fas fa-search-location"></i> Find Hospitals</button>
+    </form>
+    
+    <div class="content-container">
+      <div class="map-wrapper">
+        <div id="map-container"></div>
+        <div class="map-legend">
+          <div class="legend-item">
+            <span class="marker blue"></span> Your Location
+          </div>
+          <div class="legend-item">
+            <span class="marker red"></span> Hospital
+          </div>
+          <div class="legend-item">
+            <span class="marker green"></span> Selected Hospital
+          </div>
+        </div>
+      </div>
+      <div id="results">
+        <div id="hospital-list">
+          <div class="placeholder-message">
+            <i class="fas fa-map-marker-alt"></i>
+            <p>Search for a location to find nearby hospitals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Search radius: 5km | Data provided by OpenStreetMap</p>
+    </footer>
+  </div>
+  <script>
+    function goHome() {
+      window.location.href = "/dashboard"; // Or specify your dashboard link if different
+    }
+  </script>
+  <!-- Mapbox JS -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

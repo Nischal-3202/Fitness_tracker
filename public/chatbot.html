@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wellness Chatbot</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--primary-bg-dark);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 1rem;
+    }
+  
+    header {
+        background: var(--gradient-primary);
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        padding-left: 60px; /* ✅ Adds space so text doesn’t overlap button */
+}
+  
+    .chat-container {
+      background-color: var(--secondary-bg-dark);
+      max-width: 600px;
+      margin: 2rem auto;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+  
+    .messages {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+  
+    .message {
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      max-width: 75%;
+      word-wrap: break-word;
+      font-size: 0.95rem;
+    }
+  
+    .user-message {
+      background-color: var(--accent-color);
+      color: #fff;
+      align-self: flex-end;
+    }
+  
+    .bot-message {
+      background-color: #2a2a2a;
+      color: var(--text-secondary);
+      align-self: flex-start;
+    }
+  
+    .input-section {
+      display: flex;
+      gap: 0.5rem;
+    }
+  
+    .input-section input {
+      flex: 1;
+      padding: 0.6rem;
+      border-radius: 20px;
+      border: 1px solid #777;
+      background-color: #333;
+      color: white;
+    }
+  
+    .input-section button {
+      padding: 0.6rem 1rem;
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+  
+    .input-section button:hover {
+      transform: scale(1.05);
+    }
+  
+    .back-btn {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  
+    .back-btn:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="back-btn" onclick="location.href='wellnessindex.html'">← Back</button>
+    <h1>Wellness Chatbot</h1>
+  </header>
+
+  <div class="chat-container">
+    <div class="messages" id="chatWindow"></div>
+    <div class="input-section">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatWindow = document.getElementById("chatWindow");
+    const userInput = document.getElementById("userInput");
+
+    async function sendMessage() {
+      const message = userInput.value.trim();
+      if (!message) return;
+
+      // Display user's message
+      appendMessage(message, "user");
+
+      userInput.value = "";
+
+      try {
+        const response = await fetch("http://localhost:5001/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message }),
+        });
+
+        const data = await response.json();
+        appendMessage(data.reply, "bot");
+      } catch (err) {
+        appendMessage("Sorry, I couldn't connect to the server.", "bot");
+      }
+    }
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `message ${sender === "user" ? "user-message" : "bot-message"}`;
+      div.innerText = text;
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    // Optional: Enter key to send
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>

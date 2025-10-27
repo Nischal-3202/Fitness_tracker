@@ -1,0 +1,46 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .popup-content {
+    background-color: #333;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+    width: 300px;
+  }
+  
+  .button-group {
+    display: flex;
+    justify-content: space-around;
+    margin: 1rem 0;
+  }
+  
+  button {
+    background-color: #AF0171;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+  }
+  
+  button:hover {
+    background-color: #850155;
+  }
+  
+  .close-btn {
+    background-color: #f44336;
+    margin-top: 1rem;
+  }

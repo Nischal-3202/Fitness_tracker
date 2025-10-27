@@ -1,0 +1,508 @@
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    background-color: #212121;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* SIDEBAR STYLES */
+  .sidebar {
+    width: 250px;
+    height: 100vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0A2647, #144272);
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+  }
+  
+  /* Theme Overrides for Sidebar */
+  .male-theme .sidebar {
+    background: linear-gradient(135deg, #0A2647, #144272);
+  }
+  
+  .female-theme .sidebar {
+    background: linear-gradient(135deg, #4C0033, #790252);
+  }
+  
+  .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  
+  .account-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #fff;
+    margin-bottom: 0.5rem;
+  }
+  
+  .avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .account-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+  }
+  
+  .account-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Navigation Links */
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex-grow: 1;
+  }
+  
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+  }
+  
+  .nav-links a:hover,
+  .nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Dropdown in Sidebar */
+  .dropdown {
+    position: relative;
+  }
+  
+  .dropdown-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    text-align: left;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+  }
+  
+  .dropdown-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  .dropdown-content {
+    display: none;
+    flex-direction: column;
+    background-color: #1c1c1c;
+    padding: 0.5rem 0;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+  }
+  
+  .dropdown-content a {
+    color: #fff;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: flex;
+  }
+  
+  /* Optional: No options message */
+  .no-options {
+    color: #aaa;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  /* Logout Section */
+  .logout-section {
+    margin-top: 1rem;
+  }
+  
+  .logout-section button {
+    width: 100%;
+    background-color: #af0171;
+    border: none;
+    color: #fff;
+    padding: 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .logout-section button:hover {
+    opacity: 0.8;
+  }
+  
+  /* MAIN CONTENT STYLES */
+  .main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: 100vh;
+  }
+  
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  
+  .progress-info {
+    background-color: #444;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+  }
+  
+  /* Stats Section */
+  .stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .stat-card {
+    background-color: #444;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* 3D Weight Text */
+  .weight-3d {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    margin-top: 0.5rem;
+  }
+  
+  /* BMI Card */
+  .bmi-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .bmi-label {
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+  
+  .bmi-classification {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ddd;
+  }
+  
+  /* Calories Card */
+  .calories-title {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+  }
+  
+  .calories-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  /* Activity Card (Dumbbell) */
+  .activity-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .activity-icon {
+    margin-bottom: 0.5rem;
+  }
+  
+  .dumbbell-svg {
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  }
+  
+  /* Mood Detection Section */
+ .mood-detection-section {
+  width: 100%;
+  padding: 1.5rem;
+  background-color: #2b2b2b;
+  border-radius: 10px;
+}
+
+.mood-detector-container {
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #333;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+  
+.question-card {
+  width: 92%;
+  max-width: 750px;
+  padding: 2rem;
+  min-height: 300px;
+  margin: 0 auto;
+}
+  
+  .question-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #f5f5f5;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .options-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 94%;
+  }
+  
+  .options-container button {
+    background-color: #444;
+    color: #f5f5f5;
+    border: 1px solid #777;
+    padding: 0.8rem 1.6rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  
+  .options-container button:hover {
+    background-color: #555;
+    transform: translateY(-2px);
+  }
+  
+  .options-container button.selected {
+    background-color: #666;
+    border-color: #888;
+  }
+  
+  .final-mood {
+    background-color: #333;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 750px;
+  }
+  
+  /* Placeholder Boxes */
+  .placeholder-box {
+    background-color: #333;
+    border: 2px dashed #555;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  /* NUTRITION SUMMARY SECTION */
+  .nutrition-section {
+    margin: 0.5rem 0;
+  }
+  
+  .nutrition-summary-box {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #333; /* Grey box */
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  }
+  
+  .semi-circle-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 10px;
+    text-align: center;
+  }
+  
+  .gauge-label {
+    margin-top: 0.5rem;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .start-activity-btn {
+    margin-top: 10px;
+    background-color: #AF0171;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .start-activity-btn:hover {
+    background-color: #850155;
+  }
+  
+  .heart-svg {
+    transition: fill 0.5s ease;
+  }
+  .heart-progress svg {
+  display: block;
+  margin: 0 auto;
+}
+.activity-card svg {
+    max-width: 70px;
+    max-height: 70px;
+  }
+  .mood-and-calendar-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .mood-section-wrapper,
+  .calendar-section-wrapper {
+    flex: 1;
+    background-color: #2b2b2b;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  
+  .calendar-section-wrapper .placeholder-box {
+    min-height: 200px;
+  }
+/* Horizontally aligned sleep, energy, breathing sections */
+.sleep-energy-row-wrapper {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  /* Stretch individual cards equally */
+  .sleep-energy-section-box {
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  
+  .sleep-energy-row-wrapper {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .sleep-energy-row {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+.calendar-section-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+
+.calendar-section-wrapper > * {
+  max-width: 500px;
+  width: 100%;
+}
+
+#mic-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+#mic-btn:hover {
+  color: #4CAF50;
+}
+
+.greeting-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

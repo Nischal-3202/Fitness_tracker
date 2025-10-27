@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nutrition & Hydration Tracker</title>
+  
+  <!-- Correct CSS file for men -->
+  <link rel="stylesheet" href="caloriestylemen.css">
+  
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ✅ Return to Dashboard Button -->
+  <button onclick="goHome()" style="
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #2ecc71;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    z-index: 1000;">
+    Return to Dashboard
+  </button>
+
+  <div class="container">
+    <div class="header">
+      <h1>Nutrition & Hydration Tracker</h1>
+      <div class="header-buttons">
+        <button id="reset-btn" onclick="resetTracker()">
+          <i class="fas fa-redo-alt"></i> Reset
+        </button>
+        <button id="settings-btn" onclick="toggleSettingsModal()">
+          <i class="fas fa-cog"></i> Goals
+        </button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+      <!-- Left side - Progress rings -->
+      <div class="tracker">
+        <div class="main-metrics">
+          <!-- Calories -->
+          <div class="main-metric">
+            <div class="progress-ring">
+              <svg class="ring" width="200" height="200" viewBox="0 0 220 220">
+                <circle class="ring-bg" cx="110" cy="110" r="90"></circle>
+                <circle class="ring-progress" id="calories-progress" cx="110" cy="110" r="90"></circle>
+              </svg>
+              <div class="ring-content">
+                <div class="icon"><i class="fas fa-fire"></i></div>
+                <div class="metric-info">
+                  <h2 id="calories">0</h2>
+                  <p>Calories</p>
+                  <span class="target">/ 2500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Water -->
+          <div class="main-metric">
+            <div class="progress-ring">
+              <svg class="ring" width="200" height="200" viewBox="0 0 220 220">
+                <circle class="ring-bg" cx="110" cy="110" r="90"></circle>
+                <circle class="ring-progress" id="water-progress" cx="110" cy="110" r="90"></circle>
+              </svg>
+              <div class="ring-content">
+                <div class="icon water-icon"><i class="fas fa-tint"></i></div>
+                <div class="metric-info">
+                  <h2 id="water">0</h2>
+                  <p>Water</p>
+                  <span class="target">/ 3.7L</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub Metrics -->
+        <div class="sub-metrics">
+          <!-- Protein -->
+          <div class="metric">
+            <div class="progress-ring small">
+              <svg class="ring" width="160" height="160" viewBox="0 0 180 180">
+                <circle class="ring-bg" cx="90" cy="90" r="70"></circle>
+                <circle class="ring-progress" id="protein-progress" cx="90" cy="90" r="70"></circle>
+              </svg>
+              <div class="ring-content">
+                <div class="icon"><i class="fas fa-drumstick-bite"></i></div>
+                <h3 id="protein">0g</h3>
+                <p>Protein</p>
+                <span class="target">/ 150g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carbs -->
+          <div class="metric">
+            <div class="progress-ring small">
+              <svg class="ring" width="160" height="160" viewBox="0 0 180 180">
+                <circle class="ring-bg" cx="90" cy="90" r="70"></circle>
+                <circle class="ring-progress" id="carbs-progress" cx="90" cy="90" r="70"></circle>
+              </svg>
+              <div class="ring-content">
+                <div class="icon"><i class="fas fa-bread-slice"></i></div>
+                <h3 id="carbs">0g</h3>
+                <p>Carbs</p>
+                <span class="target">/ 325g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fats -->
+          <div class="metric">
+            <div class="progress-ring small">
+              <svg class="ring" width="160" height="160" viewBox="0 0 180 180">
+                <circle class="ring-bg" cx="90" cy="90" r="70"></circle>
+                <circle class="ring-progress" id="fats-progress" cx="90" cy="90" r="70"></circle>
+              </svg>
+              <div class="ring-content">
+                <div class="icon"><i class="fas fa-tint"></i></div>
+                <h3 id="fats">0g</h3>
+                <p>Fats</p>
+                <span class="target">/ 80g</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side - Inputs -->
+      <div class="input-side">
+        <div class="input-panel">
+          <div class="input-container">
+            <!-- Nutrition Inputs -->
+            <div class="panel-section">
+              <div class="panel-header">
+                <h3>Nutrition</h3>
+              </div>
+              <div class="inputs-row">
+                <div class="input-group">
+                  <input type="number" id="calories-input" placeholder="0">
+                  <label for="calories-input">Calories</label>
+                </div>
+                <div class="input-group">
+                  <input type="number" id="protein-input" placeholder="0">
+                  <label for="protein-input">Protein (g)</label>
+                </div>
+              </div>
+
+              <div class="inputs-row" style="margin-top: 0.75rem;">
+                <div class="input-group">
+                  <input type="number" id="carbs-input" placeholder="0">
+                  <label for="carbs-input">Carbs (g)</label>
+                </div>
+                <div class="input-group">
+                  <input type="number" id="fats-input" placeholder="0">
+                  <label for="fats-input">Fats (g)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hydration Inputs -->
+            <div class="panel-section">
+              <div class="panel-header">
+                <h3>Hydration</h3>
+              </div>
+              <div class="inputs-row">
+                <div class="input-group water-input">
+                  <input type="number" id="water-input" placeholder="0" step="0.1">
+                  <label for="water-input">Water (L)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="action-buttons">
+            <button id="add-btn" onclick="updateTracker()">
+              <i class="fas fa-plus"></i> Add Nutrition
+            </button>
+            <button id="add-water-btn" onclick="updateWaterTracker()">
+              <i class="fas fa-plus"></i> Add Water
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Nutrition & Hydration Goals</h3>
+          <span class="close-modal" onclick="toggleSettingsModal()">&times;</span>
+        </div>
+
+        <div class="goals-selector">
+          <div class="selector-buttons">
+            <button id="default-goals-btn" class="goal-select-btn active" onclick="selectGoalType('default')">Default Goals</button>
+            <button id="custom-goals-btn" class="goal-select-btn" onclick="selectGoalType('custom')">Custom Goals</button>
+          </div>
+        </div>
+
+        <div class="goals-form">
+          <div class="goal-input-group">
+            <label for="calories-goal">Daily Calories</label>
+            <input type="number" id="calories-goal" placeholder="2500" min="0">
+          </div>
+
+          <div class="goal-input-group">
+            <label for="protein-goal">Protein (g)</label>
+            <input type="number" id="protein-goal" placeholder="150" min="0">
+          </div>
+
+          <div class="goal-input-group">
+            <label for="carbs-goal">Carbs (g)</label>
+            <input type="number" id="carbs-goal" placeholder="325" min="0">
+          </div>
+
+          <div class="goal-input-group">
+            <label for="fats-goal">Fats (g)</label>
+            <input type="number" id="fats-goal" placeholder="80" min="0">
+          </div>
+
+          <div class="goal-input-group">
+            <label for="water-goal">Water (L)</label>
+            <input type="number" id="water-goal" placeholder="3.7" min="0" step="0.1">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="save-goals-btn" onclick="saveGoals()">
+            <i class="fas fa-save"></i> Save Goals
+          </button>
+          <button id="reset-goals-btn" onclick="resetGoals()">
+            <i class="fas fa-undo"></i> Reset to Default
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Go Home JS function -->
+  <script>
+    function goHome() {
+      window.location.href = "/dashboard"; // Change this if your dashboard URL is different!
+    }
+  </script>
+
+  <!-- Correct JS file for men -->
+  <script src="caloriescriptmen.js" defer></script>
+</body>
+</html>

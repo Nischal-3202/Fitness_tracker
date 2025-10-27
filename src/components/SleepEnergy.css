@@ -1,0 +1,99 @@
+.sleep-energy-section-box {
+    background-color: #333;
+    padding: 1.5rem;
+    border-radius: 10px;
+    color: #fff;
+    text-align: center;
+    margin-top: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    width: 100%;
+  }
+  
+  .sleep-energy-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  
+  .sleep-card,
+  .energy-card,
+  .breathing-card {
+    flex: 1 1 0;
+    min-width: 220px;
+    background-color: #444;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  }
+  
+  .sleep-inputs {
+    display: flex;
+    flex-direction: column; /* 👈 Stack items vertically */
+    align-items: center;
+    gap: 1rem; /* 👈 Adds spacing between From and To */
+    margin-bottom: 1rem;
+  }
+  
+  .sleep-inputs label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    align-items: center; /* 👈 Centers the select inputs under the label */
+  }
+  
+  .sleep-inputs input[type="time"] {
+    padding: 0.4rem;
+    background-color: #444;
+    color: #fff;
+    border: 1px solid #777;
+    border-radius: 6px;
+  }
+  
+  .sleep-duration {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .estimate-btn {
+    background-color: #af0171;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1rem;
+  }
+  
+  .estimate-btn:hover {
+    background-color: #850155;
+  }
+  
+  .energy-result {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+  
+  /* 🆕 Custom 12-hour format dropdowns */
+  .custom-time-picker {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+    align-items: center;
+  }
+  
+  .custom-time-picker select {
+    background-color: #444;
+    color: white;
+    border: 1px solid #777;
+    padding: 0.4rem;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .energy-result {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
