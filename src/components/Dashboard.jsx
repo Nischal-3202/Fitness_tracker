@@ -7,7 +7,6 @@ import HeartProgress from "./HeartProgress";
 import SleepEnergySection from "./SleepEnergySection";
 import CalendarTracker from "./CalendarTracker";
 
-// Utility to get BMI color from value
 function bmiColorFromValue(bmi) {
   if (bmi < 18.5) return "#2196f3";
   else if (bmi < 25) return "#2ecc71";
@@ -17,14 +16,12 @@ function bmiColorFromValue(bmi) {
   else return "#9c27b0";
 }
 
-// Utility to get color based on percentage for nutrients
 function nutrientColor(percentage) {
   if (percentage >= 100) return "#2ecc71";
   if (percentage >= 60) return "#f1c40f";
   return "#e74c3c";
 }
 
-// Semi-circle gauge component (Reusable for BMI & Nutrients)
 function SemiCircleGauge({ label, value, maxValue, unit, colorFn = nutrientColor }) {
   const percentage = Math.min((value / maxValue) * 100, 100);
   const radius = 40;
@@ -204,7 +201,7 @@ function Dashboard({ onLogout }) {
       setUserAvatar(localStorage.getItem("profileImage"));
     };
   
-    loadFromStorage(); // Load data immediately on component mount
+    loadFromStorage();
   
     const syncStorage = (event) => {
       if (event.key === "accountData" || event.key === "profileImage") {
@@ -286,7 +283,7 @@ function Dashboard({ onLogout }) {
         else if (userData.sex === "Female") window.location.href = "/calorie_women.html";
       } else if (transcript.includes("open tracker")) {
         if (userData.sex === "Male") window.location.href = "/exercise_tracker.html";
-        else if (userData.sex === "Female") window.location.href = "/cycle_tracker.html";
+        else if (userData.sex === "Female") window.location.href = "/exercise_tracker.html";
       } else if (transcript.includes("open wellness") || transcript.includes("go to wellness")) {
         window.location.href = "/wellnessindex.html";
       } else if (transcript.includes("mental health") || transcript.includes("open mental health")) {
@@ -326,7 +323,7 @@ function Dashboard({ onLogout }) {
                 ) : userData.sex === "Female" ? (
                   <>
                     <a href="/calorie_women.html">Calorie Tracker</a>
-                    <a href="/cycle_tracker.html">Cycle Tracker</a>
+                    <a href="/exercise_tracker.html">Exercise Tracker</a>
                   </>
                 ) : (
                   <p className="no-options">No trackers available</p>
@@ -340,12 +337,10 @@ function Dashboard({ onLogout }) {
               <div className="dropdown-content">
                 {userData.sex === "Male" ? (
                   <>
-                    <a href="/hospital-locator/index.html">Hospitals Nearby</a>
                     <a href="/predict_dissease1.html">Symptoms Checker</a>
                   </>
                 ) : userData.sex === "Female" ? (
                   <>
-                    <a href="/hospital-locator/index.html">Hospitals Nearby</a>
                     <a href="/predict_dissease1.html">Symptoms Checker</a>
                   </>
                 ) : (

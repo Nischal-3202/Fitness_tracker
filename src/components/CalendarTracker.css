@@ -110,3 +110,9 @@
   background-color: #4ade80 !important;
   color: #1f1f1f !important;
 }
+
+.has-memo {
+  background-color: rgba(0, 128, 0, 0.2);
+  border: 2px solid #4caf50;
+  border-radius: 6px;
+}
